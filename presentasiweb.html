@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Interaktif: Pengenalan Pemrograman & HTML</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .tab-btn.active {
+            background-color: #d97706; /* amber-600 */
+            color: white;
+        }
+        .tag-btn.active {
+            background-color: #f59e0b; /* amber-500 */
+            color: white;
+        }
+        /* Menambahkan style untuk tag <code> agar lebih menonjol */
+        code {
+            background-color: #f3f4f6; /* gray-100 */
+            color: #c2410c; /* orange-700 */
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-family: monospace;
+            font-weight: 600;
+        }
+        pre code {
+            color: white; /* Mengembalikan warna di dalam blok <pre> */
+            background-color: transparent;
+            padding: 0;
+        }
+    </style>
+</head>
+<body class="bg-amber-50 text-stone-800 font-sans leading-relaxed">
+
+    <div class="max-w-6xl mx-auto p-4 sm:p-8">
+        
+        <header class="mb-8">
+            <h1 class="text-4xl font-bold text-amber-800 mb-2">Pengenalan Pemrograman & HTML</h1>
+            <p class="text-xl text-stone-600">Modul Pembelajaran Interaktif</p>
+        </header>
+
+        <nav id="main-tabs" class="flex flex-wrap gap-2 mb-6 border-b border-amber-200 pb-4">
+            <button data-tab="konsep" class="tab-btn active py-2 px-5 rounded-full shadow-sm transition-all bg-white text-amber-700 hover:bg-amber-100 font-semibold">1. Konsep Dasar</button>
+            <button data-tab="persiapan" class="tab-btn py-2 px-5 rounded-full shadow-sm transition-all bg-white text-amber-700 hover:bg-amber-100 font-semibold">2. Persiapan Alat</button>
+            <button data-tab="belajar" class="tab-btn py-2 px-5 rounded-full shadow-sm transition-all bg-white text-amber-700 hover:bg-amber-100 font-semibold">3. Belajar Tag HTML</button>
+            <button data-tab="tantangan" class="tab-btn py-2 px-5 rounded-full shadow-sm transition-all bg-white text-amber-700 hover:bg-amber-100 font-semibold">4. Tantangan: Halaman Bio</button>
+            <button data-tab="lanjutan" class="tab-btn py-2 px-5 rounded-full shadow-sm transition-all bg-white text-amber-700 hover:bg-amber-100 font-semibold">5. Langkah Seterusnya</button>
+        </nav>
+
+        <main id="tab-content">
+            
+            <div id="konsep" class="tab-panel bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                <p class="text-stone-700 mb-6 text-lg">
+                    Selamat datang di bagian konsep dasar! Di sini kita akan memahami apa itu pemrograman dan tiga pilar utama yang membangun hampir setiap website yang Anda kunjungi. Ini adalah fondasi sebelum kita mulai menulis kode.
+                </p>
+
+                <div class="mb-8 p-6 bg-amber-100 rounded-lg border border-amber-300">
+                    <h2 class="text-2xl font-bold text-amber-800 mb-2">Apa Itu Pemrograman?</h2>
+                    <p class="text-stone-700">Analogi sederhananya adalah <strong>menulis resep masakan untuk komputer</strong>. Komputer hanya melakukan apa yang diperintahkan, jadi instruksi (disebut <strong>kode</strong>) harus sangat detail, logis, dan ditulis dalam bahasa yang dimengerti komputer.</p>
+                </div>
+                
+                <h2 class="text-3xl font-bold text-stone-800 mb-6 text-center">Tiga Pilar Utama Website</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <div class="bg-stone-50 p-6 rounded-lg shadow-sm border-t-4 border-blue-500">
+                        <h3 class="text-2xl font-semibold mb-3 text-blue-700">1. HTML (Kerangka)</h3>
+                        <p class="text-stone-600">HTML (HyperText Markup Language) adalah <strong>kerangka</strong> atau <strong>tulang</strong> website. Tugasnya adalah mendefinisikan <strong>struktur</strong> dan <strong>konten</strong>.</p>
+                        <p class="mt-4 italic text-stone-500">Contoh: "Ini adalah judul", "Ini adalah paragraf", "Ini adalah gambar".</p>
+                    </div>
+                    
+                    <div class="bg-stone-50 p-6 rounded-lg shadow-sm border-t-4 border-green-500">
+                        <h3 class="text-2xl font-semibold mb-3 text-green-700">2. CSS (Tampilan)</h3>
+                        <p class="text-stone-600">CSS (Cascading Style Sheets) adalah <strong>kulit</strong> atau <strong>cat</strong> website. Tugasnya adalah mendefinisikan <strong>tampilan</strong> dan <strong>desain</strong>.</p>
+                        <p class="mt-4 italic text-stone-500">Contoh: "Warnanya merah", "Font-nya besar", "Posisinya di kanan".</p>
+                    </div>
+                    
+                    <div class="bg-stone-50 p-6 rounded-lg shadow-sm border-t-4 border-yellow-500">
+                        <h3 class="text-2xl font-semibold mb-3 text-yellow-700">3. JavaScript (Logika)</h3>
+                        <p class="text-stone-600">JavaScript adalah <strong>otak</strong> atau <strong>mesin</strong> website. Tugasnya adalah mendefinisikan <strong>logika</strong> dan <strong>interaktivitas</strong>.</p>
+                        <p class="mt-4 italic text-stone-500">Contoh: "Jika tombol diklik, munculkan pesan", "Gambar berubah saat di-scroll".</p>
+                    </div>
+                </div>
+                
+                <div class="mt-8 p-6 bg-blue-50 rounded-lg border border-blue-200">
+                    <h3 class="text-xl font-semibold text-blue-800">Fokus Kita Hari Ini: HTML</h3>
+                    <p class="text-stone-700">Kita akan fokus pada pilar pertama. HTML <strong>bukan bahasa pemrograman</strong>, melainkan <strong>bahasa markup</strong>. Tugasnya adalah memberi "tanda" pada konten untuk memberi tahu browser cara menampilkannya.</p>
+                </div>
+            </div>
+
+            <div id="persiapan" class="tab-panel hidden bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                <p class="text-stone-700 mb-6 text-lg">
+                    Untuk mulai membuat website, Anda tidak perlu alat yang rumit. Bagian ini menjelaskan dua alat dasar yang wajib Anda miliki. Kabar baiknya: keduanya gratis dan kemungkinan besar sudah ada di komputer Anda.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-stone-50 p-6 rounded-lg shadow-sm">
+                        <h2 class="text-2xl font-semibold mb-3 text-stone-800">🖥️ 1. Teks Editor</h2>
+                        <p class="text-stone-600 mb-4">Ini adalah tempat kita akan <strong>menulis kode</strong> HTML. Anda bisa menggunakan yang sederhana seperti Notepad (Windows) atau TextEdit (Mac), tapi kami sangat merekomendasikan:</p>
+                        <ul class="list-disc list-inside text-stone-600 space-y-1">
+                            <li>Visual Studio Code (Paling populer, gratis)</li>
+                            <li>Sublime Text</li>
+                            <li>Notepad++ (Windows)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-stone-50 p-6 rounded-lg shadow-sm">
+                        <h2 class="text-2xl font-semibold mb-3 text-stone-800">🌐 2. Web Browser</h2>
+                        <p class="text-stone-600 mb-4">Ini adalah tempat kita akan <strong>melihat hasil</strong> kode kita. Anda bisa menggunakan browser apa pun yang Anda suka:</p>
+                        <ul class="list-disc list-inside text-stone-600 space-y-1">
+                            <li>Google Chrome (Direkomendasikan untuk development)</li>
+                            <li>Mozilla Firefox</li>
+                            <li>Safari (Mac)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="belajar" class="tab-panel hidden bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                <p class="text-stone-700 mb-6 text-lg">
+                    Ini adalah bagian inti! HTML terdiri dari <strong>Tags</strong>. Tag adalah "tanda" yang kita gunakan untuk memberitahu browser apa konten itu. Mari kita jelajahi beberapa tag paling umum. Klik tombol di bawah untuk melihat penjelasan, contoh kode, dan hasilnya secara langsung.
+                </p>
+
+                <div class="flex flex-col md:flex-row gap-6">
+                    <nav id="tag-selector" class="flex flex-row md:flex-col md:w-1/4 gap-2 overflow-x-auto pb-2 md:pb-0">
+                        <button data-tag="struktur" class="tag-btn active w-full text-left py-3 px-4 rounded-lg shadow-sm transition-all bg-white text-amber-700 hover:bg-amber-100 font-semibold">Struktur Wajib</button>
+                        <button data-tag="judul" class="tag-btn w-full text-left py-3 px-4 rounded-lg shadow-sm transition-all bg-white text-amber-700 hover:bg-amber-100 font-semibold">Judul (Headings)</button>
+                        <button data-tag="paragraf" class="tag-btn w-full text-left py-3 px-4 rounded-lg shadow-sm transition-all bg-white text-amber-700 hover:bg-amber-100 font-semibold">Paragraf</button>
+                        <button data-tag="link" class="tag-btn w-full text-left py-3 px-4 rounded-lg shadow-sm transition-all bg-white text-amber-700 hover:bg-amber-100 font-semibold">Link (Tautan)</button>
+                        <button data-tag="gambar" class="tag-btn w-full text-left py-3 px-4 rounded-lg shadow-sm transition-all bg-white text-amber-700 hover:bg-amber-100 font-semibold">Gambar</button>
+                        <button data-tag="list" class="tag-btn w-full text-left py-3 px-4 rounded-lg shadow-sm transition-all bg-white text-amber-700 hover:bg-amber-100 font-semibold">List (Daftar)</button>
+                    </nav>
+
+                    <div id="tag-demo" class="flex-1 md:w-3/4">
+                        
+                        <div id="struktur" class="tag-panel space-y-4">
+                            <h3 class="text-2xl font-bold text-stone-800">Struktur Wajib HTML</h3>
+                            <p class="text-stone-600">Setiap file HTML harus memiliki kerangka dasar ini. Mari kita bedah setiap bagiannya:</p>
+                            
+                            <ul class="list-disc list-inside space-y-2 text-stone-700 my-4 bg-stone-50 p-5 rounded-lg border border-stone-200">
+                                <li><code>&lt;!DOCTYPE html&gt;</code>: Deklarasi bahwa ini adalah dokumen HTML5.</li>
+                                <li><code>&lt;html&gt;...&lt;/html&gt;</code>: Tag pembungkus utama seluruh halaman.</li>
+                                <li><code>&lt;head&gt;...&lt;/head&gt;</code>: Berisi informasi "meta" tentang website (tidak terlihat di halaman).</li>
+                                <li><code>&lt;title&gt;...&lt;/title&gt;</code>: Judul yang muncul di tab browser.</li>
+                                <li><code>&lt;body&gt;...&lt;/body&gt;</code>: Bagian terpenting. Semua konten yang terlihat (teks, gambar, link) diletakkan di sini.</li>
+                            </ul>
+                    
+                            <p class="text-stone-600">Seperti yang dijelaskan, Anda akan menulis semua konten Anda di dalam tag <code>&lt;body&gt;</code>.</p>
+
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2">Contoh Kode:</h4>
+                                <pre class="bg-gray-900 text-white p-4 rounded-lg overflow-x-auto"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Judul Halaman di Tab&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    
+    Konten website Anda di sini...
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2">Hasil Render:</h4>
+                                <div class="border border-dashed border-gray-400 p-4 rounded-lg">
+                                    <p class="text-stone-500 italic">(Hasilnya adalah halaman ini sendiri! Yang Anda lihat di dalam <code>&lt;body&gt;</code> adalah "Konten website Anda di sini...")</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="judul" class="tag-panel hidden space-y-4">
+                            <h3 class="text-2xl font-bold text-stone-800">Judul (Headings) - `<h1>` sampai `<h6>`</h3>
+                            <p class="text-stone-600">Tag ini digunakan untuk membuat judul. <code>&lt;h1&gt;</code> adalah yang paling penting (dan paling besar), dan <code>&lt;h6&gt;</code> adalah yang paling tidak penting (dan paling kecil).</p>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2">Contoh Kode:</h4>
+                                <pre class="bg-gray-900 text-white p-4 rounded-lg overflow-x-auto"><code>&lt;h1&gt;Ini Judul H1&lt;/h1&gt;
+&lt;h2&gt;Ini Judul H2&lt;/h2&gt;
+&lt;h3&gt;Ini Judul H3&lt;/h3&gt;</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2">Hasil Render:</h4>
+                                <div class="border border-dashed border-gray-400 p-4 rounded-lg">
+                                    <h1>Ini Judul H1</h1>
+                                    <h2>Ini Judul H2</h2>
+                                    <h3>Ini Judul H3</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="paragraf" class="tag-panel hidden space-y-4">
+                            <h3 class="text-2xl font-bold text-stone-800">Paragraf - <code>&lt;p&gt;</code></h3>
+                            <p class="text-stone-600">Ini adalah tag paling umum untuk teks biasa. Browser akan secara otomatis memberi jarak (margin) sebelum dan sesudah paragraf.</p>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2">Contoh Kode:</h4>
+                                <pre class="bg-gray-900 text-white p-4 rounded-lg overflow-x-auto"><code>&lt;p&gt;Ini adalah paragraf pertama. Lorem ipsum dolor sit amet.&lt;/p&gt;
+&lt;p&gt;Ini adalah paragraf kedua. Browser akan memberi jarak antar paragraf.&lt;/p&gt;</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2">Hasil Render:</h4>
+                                <div class="border border-dashed border-gray-400 p-4 rounded-lg">
+                                    <p>Ini adalah paragraf pertama. Lorem ipsum dolor sit amet.</p>
+                                    <p>Ini adalah paragraf kedua. Browser akan memberi jarak antar paragraf.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="link" class="tag-panel hidden space-y-4">
+                            <h3 class="text-2xl font-bold text-stone-800">Link (Anchor) - <code>&lt;a&gt;</code></h3>
+                            <p class="text-stone-600">Digunakan untuk membuat tautan (link) ke halaman lain. Ini membutuhkan atribut <code>href</code> (Hypertext Reference) untuk menentukan tujuannya.</p>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2">Contoh Kode:</h4>
+                                <pre class="bg-gray-900 text-white p-4 rounded-lg overflow-x-auto"><code>&lt;a href="https://www.google.com"&gt;Klik di sini untuk ke Google&lt;/a&gt;</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2">Hasil Render:</h4>
+                                <div class="border border-dashed border-gray-400 p-4 rounded-lg">
+                                    <a href="#" class="text-blue-600 underline" onclick="event.preventDefault(); alert('Link demo diklik!')">Klik di sini untuk ke Google</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="gambar" class="tag-panel hidden space-y-4">
+                            <h3 class="text-2xl font-bold text-stone-800">Gambar (Image) - <code>&lt;img&gt;</code></h3>
+                            <p class="text-stone-600">Digunakan untuk menampilkan gambar. Tag ini unik karena tidak memiliki tag penutup. Ia membutuhkan atribut <code>src</code> (source) dan <code>alt</code> (teks alternatif).</p>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2">Contoh Kode:</h4>
+                                <pre class="bg-gray-900 text-white p-4 rounded-lg overflow-x-auto"><code>&lt;img src="https://placehold.co/400x200/f59e0b/white?text=Contoh+Gambar" alt="Gambar placeholder"&gt;</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2">Hasil Render:</h4>
+                                <div class="border border-dashed border-gray-400 p-4 rounded-lg">
+                                    <img src="https://placehold.co/400x200/f59e0b/white?text=Contoh+Gambar" alt="Gambar placeholder" class="rounded-lg w-full max-w-sm">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="list" class="tag-panel hidden space-y-4">
+                            <h3 class="text-2xl font-bold text-stone-800">List (Daftar) - <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code></h3>
+                            <p class="text-stone-600"><code>&lt;ul&gt;</code> (Unordered List) untuk daftar poin (bullet). <code>&lt;ol&gt;</code> (Ordered List) untuk daftar bernomor. Keduanya menggunakan <code>&lt;li&gt;</code> (List Item) untuk setiap itemnya.</p>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2">Contoh Kode:</h4>
+                                <pre class="bg-gray-900 text-white p-4 rounded-lg overflow-x-auto"><code>&lt;h4&gt;Hobi Saya (Poin):&lt;/h4&gt;
+&lt;ul&gt;
+    &lt;li&gt;Membaca&lt;/li&gt;
+    &lt;li&gt;Olahraga&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h4&gt;Langkah (Nomor):&lt;/h4&gt;
+&lt;ol&gt;
+    &lt;li&gt;Langkah pertama&lt;/li&gt;
+    &lt;li&gt;Langkah kedua&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2">Hasil Render:</h4>
+                                <div class="border border-dashed border-gray-400 p-4 rounded-lg">
+                                    <h4>Hobi Saya (Poin):</h4>
+                                    <ul class="list-disc list-inside">
+                                        <li>Membaca</li>
+                                        <li>Olahraga</li>
+                                    </ul>
+
+                                    <h4 class="mt-4">Langkah (Nomor):</h4>
+                                    <ol class="list-decimal list-inside">
+                                        <li>Langkah pertama</li>
+                                        <li>Langkah kedua</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div id="tantangan" class="tab-panel hidden bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                <p class="text-stone-700 mb-6 text-lg">
+                    Sekarang giliran Anda! Gunakan semua tag yang telah kita pelajari untuk membuat halaman "Tentang Saya" Anda sendiri di file <code>index.html</code> Anda. Bagian ini menunjukkan apa saja persyaratannya dan seperti apa contoh hasil jadinya.
+                </p>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="flex-1">
+                        <h2 class="text-2xl font-bold text-stone-800 mb-4">Persyaratan Konten:</h2>
+                        <ol class="list-decimal list-inside space-y-2 text-stone-700">
+                            <li>Satu <code>&lt;h1&gt;</code> berisi nama lengkap Anda.</li>
+                            <li>Satu <code>&lt;img&gt;</code> berisi foto Anda (boleh pakai placeholder).</li>
+                            <li>Satu <code>&lt;h2&gt;</code> bertuliskan "Tentang Saya".</li>
+                            <li>Satu <code>&lt;p&gt;</code> berisi deskripsi singkat diri Anda.</li>
+                            <li>Satu <code>&lt;h2&gt;</code> bertuliskan "Hobi".</li>
+                            <li>Satu <code>&lt;ul&gt;</code> (atau <code>&lt;ol&gt;</code>) berisi 3 hobi Anda.</li>
+                            <li>Satu <code>&lt;a&gt;</code> yang mengarah ke media sosial Anda.</li>
+                        </ol>
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="text-2xl font-bold text-stone-800 mb-4">Contoh Hasil Jadi:</h2>
+                        <div class="border-4 border-stone-200 bg-stone-50 rounded-lg p-6 shadow-inner">
+                            <h1 class="text-3xl font-bold text-gray-900">Nama Lengkap Saya</h1>
+                            <img src="https://placehold.co/500x300/eab308/white?text=Foto+Profil+Saya" alt="Foto profil" class="mt-4 mb-4 rounded-lg w-full">
+                            
+                            <h2 class="text-2xl font-semibold text-gray-800 mt-6">Tentang Saya</h2>
+                            <p class="text-gray-700 mt-2">Ini adalah paragraf yang menjelaskan tentang diri saya. Saya sedang belajar HTML dan ini sangat menyenangkan!</p>
+                            
+                            <h2 class="text-2xl font-semibold text-gray-800 mt-6">Hobi</h2>
+                            <ul class="list-disc list-inside text-gray-700 mt-2">
+                                <li>Membaca buku</li>
+                                <li>Menonton film</li>
+                                <li>Belajar koding</li>
+                            </ul>
+                            
+                            <a href="#" class="inline-block mt-6 text-blue-600 underline" onclick="event.preventDefault()">Kunjungi Media Sosial Saya</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lanjutan" class="tab-panel hidden bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                <p class="text-stone-700 mb-6 text-lg">
+                    Selamat, Anda telah menyelesaikan dasar-dasar HTML! Anda sekarang tahu cara memberi tahu komputer apa itu "pemrograman" dan cara menyusun kerangka website. Tapi perjalanan Anda belum berakhir, ini baru permulaan.
+                </p>
+
+                <div class="bg-amber-100 p-6 rounded-lg mb-6">
+                    <h2 class="text-2xl font-bold text-amber-800 mb-2">Rekapitulasi</h2>
+                    <ul class="list-disc list-inside text-stone-700 space-y-1">
+                        <li>Kita tahu <strong>pemrograman</strong> adalah memberi instruksi ke komputer.</li>
+                        <li>Kita paham beda <strong>HTML (Kerangka)</strong>, <strong>CSS (Tampilan)</strong>, dan <strong>JS (Logika)</strong>.</li>
+                        <li>Kita sudah praktik membuat kerangka website sederhana dengan tag-tag dasar HTML.</li>
+                    </ul>
+                </div>
+                
+                <h2 class="text-3xl font-bold text-stone-800 mb-6 text-center">Halaman Anda Masih "Polos"?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <div class="bg-green-50 p-6 rounded-lg shadow-sm border-t-4 border-green-500">
+                        <h3 class="text-2xl font-semibold mb-3 text-green-700">Ingin membuatnya CANTIK?</h3>
+                        <p class="text-stone-600">Langkah selanjutnya adalah belajar <strong>CSS (Cascading Style Sheets)</strong>. Dengan CSS, Anda bisa memberi warna, mengatur layout, mengubah font, dan membuat website Anda terlihat profesional.</p>
+                    </div>
+                    
+                    <div class="bg-yellow-50 p-6 rounded-lg shadow-sm border-t-4 border-yellow-500">
+                        <h3 class="text-2xl font-semibold mb-3 text-yellow-700">Ingin membuatnya INTERAKTIF?</h3>
+                        <p class="text-stone-600">Langkah selanjutnya adalah belajar <strong>JavaScript</strong>. Dengan JavaScript, Anda bisa membuat tombol yang bisa diklik, galeri gambar, validasi form, dan banyak lagi.</p>
+                    </div>
+                </div>
+
+                <div class="text-center mt-10">
+                    <h2 class="text-3xl font-bold text-stone-800">Terima Kasih!</h2>
+                    <p class="text-lg text-stone-600 mt-2">Semoga berhasil dengan perjalanan koding Anda!</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const mainTabs = document.getElementById('main-tabs');
+            const tabPanels = document.getElementById('tab-content').querySelectorAll('.tab-panel');
+            
+            mainTabs.addEventListener('click', (e) => {
+                if (e.target.tagName === 'BUTTON') {
+                    const targetTab = e.target.dataset.tab;
+                    
+                    mainTabs.querySelectorAll('.tab-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    e.target.classList.add('active');
+                    
+                    tabPanels.forEach(panel => {
+                        if (panel.id === targetTab) {
+                            panel.classList.remove('hidden');
+                        } else {
+                            panel.classList.add('hidden');
+                        }
+                    });
+                }
+            });
+
+            
+            const tagSelector = document.getElementById('tag-selector');
+            const tagPanels = document.getElementById('tag-demo').querySelectorAll('.tag-panel');
+
+            if (tagSelector) {
+                tagSelector.addEventListener('click', (e) => {
+                    const target = e.target.closest('button');
+                    if (target && target.tagName === 'BUTTON') {
+                        const targetTagDemo = target.dataset.tag;
+
+                        tagSelector.querySelectorAll('.tag-btn').forEach(btn => {
+                            btn.classList.remove('active');
+                        });
+                        
+                        target.classList.add('active');
+                        
+                        tagPanels.forEach(panel => {
+                            if (panel.id === targetTagDemo) {
+                                panel.classList.remove('hidden');
+                            } else {
+                                panel.classList.add('hidden');
+                            }
+                        });
+                    }
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>
